@@ -17,6 +17,8 @@ const assets = new Map([
   ["/", ["text/html; charset=utf-8", files["index.html"]]],
   ["/styles.css", ["text/css; charset=utf-8", files["styles.css"]]],
   ["/app.js", ["text/javascript; charset=utf-8", files["app.js"]]],
+  ["/quicksand-latin.woff2", ["font/woff2", files["quicksand-latin.woff2"]]],
+  ["/quicksand-OFL.txt", ["text/plain; charset=utf-8", files["quicksand-OFL.txt"]]],
 ]);
 
 const server = createServer((request, response) => {

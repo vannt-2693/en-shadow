@@ -1,3 +1,11 @@
+@font-face {
+  font-family: Quicksand;
+  src: url("./quicksand-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --background: #101715;
@@ -13,7 +21,7 @@
   --button-hover: #ddffa9;
   --control-hover: #212e27;
   --sentence-hover: #1d2a24;
-  --sentence-ink: #e2e9e3;
+  --sentence-ink: #b1c0b6;
   --active-background: #223a2f;
   --active-border: #405c48;
   --repeat-background: #293d26;
@@ -21,8 +29,8 @@
   --scrollbar: #415348;
   --control-ink: #c8d3cb;
   --error: #ffcba6;
-  --spoken-accent: #efad81;
-  --spoken-glow: #efad8140;
+  --spoken-accent: #d59a74;
+  --spoken-glow: #d59a7430;
   font-family: "Segoe UI", system-ui, sans-serif;
   background: var(--background);
   color: var(--text);
@@ -42,7 +50,7 @@
   --button-hover: #bce68b;
   --control-hover: #edf3e8;
   --sentence-hover: #f1f6ee;
-  --sentence-ink: #273a2c;
+  --sentence-ink: #506355;
   --active-background: #e5f1de;
   --active-border: #94b48d;
   --repeat-background: #e0efda;
@@ -212,7 +220,7 @@ textarea::placeholder { color: var(--muted); }
 }
 .speaker { display: block; margin-bottom: 5px; color: var(--muted); font-size: 13px; font-weight: 650; }
 .sentence[aria-current="true"] .speaker { color: var(--accent-text); }
-.english { margin: 0; font-size: clamp(1.35rem, 2.45vw, 1.85rem); font-weight: 690; line-height: 1.31; letter-spacing: -.02em; }
+.english { margin: 0; font-family: Quicksand, system-ui, sans-serif; font-size: clamp(1.35rem, 2.45vw, 1.85rem); font-weight: 700; line-height: 1.31; }
 .spoken-word { color: var(--spoken-accent); }
 .reading-underline {
   position: absolute;

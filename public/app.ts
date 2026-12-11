@@ -58,9 +58,10 @@ let rows: LessonRow[] = [];
 
 function sampleLesson(): Lesson {
   const text = [
-    "I used to think I needed a whole hour to practise English. Now I spend ten minutes reading aloud before breakfast.",
-    "I start with a short passage and listen to it once. Then I repeat each sentence until it feels natural.",
-    "Some days I stumble over the same words. Those are the words I pay attention to the next morning.",
+    "People come and go. I don’t have time for games.",
+    "You respect me, I respect you. You stand by me, I stand by you.",
+    "But if you walk away, don’t expect me to follow.",
+    "Being in my life is a privilege, not a right.",
   ].join("\n\n");
   return { source: text, sentences: parseText(text, false) };
 }
@@ -295,10 +296,6 @@ function updatePlayer() {
   repeat.setAttribute("aria-pressed", String(looping));
 }
 
-function underlineFrame(x: number, y: number, width: number, opacity = 1) {
-  return { transform: "translate(" + x + "px, " + y + "px)", width: width + "px", opacity };
-}
-
 function positionUnderline(word?: ActiveWord, elapsed = 0) {
   underlineMotion?.cancel();
   underlineMotion = undefined;
@@ -309,21 +306,22 @@ function positionUnderline(word?: ActiveWord, elapsed = 0) {
   const origin = transcriptContent.getBoundingClientRect();
   const x = target.left - origin.left;
   const y = target.bottom - origin.top - 1;
-  const filled = underlineFrame(x, y, target.width);
-  if (reducedMotion.matches || typeof readingUnderline.animate !== "function") {
-    readingUnderline.style.transform = filled.transform;
-    readingUnderline.style.width = filled.width;
-    readingUnderline.style.opacity = "1";
-    return;
-  }
+  const width = target.width + "px";
+  readingUnderline.style.transform = "translate(" + x + "px, " + y + "px)";
+  readingUnderline.style.width = width;
+  readingUnderline.style.opacity = "1";
+  if (reducedMotion.matches || typeof readingUnderline.animate !== "function") return;
 
   underlineMotion = readingUnderline.animate([
-    { ...underlineFrame(x, y, 0), offset: 0, easing: "cubic-bezier(.25, .65, .35, 1)" },
-    { ...filled, offset: .58 },
-    { ...filled, offset: .68, easing: "ease-in-out" },
-    { ...underlineFrame(x + target.width, y, 0, 0), offset: 1 },
-  ], { duration: word.duration });
-  if (elapsed > 0) underlineMotion.currentTime = elapsed;
+    { width: "0px", opacity: 0 },
+    { width: target.width * .08 + "px", opacity: 1, offset: .08 },
+    { width, opacity: 1 },
+  ], { duration: word.duration, easing: "linear" });
+  if (elapsed > 0) underlineMotion.currentTime = Math.min(elapsed, word.duration);
+}
+
+function realignUnderline() {
+  if (highlightedWord) positionUnderline(highlightedWord, Number(underlineMotion?.currentTime ?? 0));
 }
 
 function showSpokenWord(word?: ActiveWord) {
@@ -531,6 +529,5 @@ speed.addEventListener("change", () => {
   if (playbackMode) startSpeech(playbackMode);
 });
 window.addEventListener("pagehide", stopSpeech);
-window.addEventListener("resize", () => {
-  positionUnderline(highlightedWord, Number(underlineMotion?.currentTime ?? 0));
-});
+window.addEventListener("resize", realignUnderline);
+document.fonts?.addEventListener("loadingdone", realignUnderline);

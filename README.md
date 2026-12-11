@@ -16,7 +16,7 @@ Nếu cổng 3000 đang dùng, hãy đặt biến `PORT` trong tệp `.env` ho�
 2. Mở **Actions → Deploy to GitHub Pages → Run workflow**, chọn nhánh mặc định rồi chạy. Các lần đẩy mã lên nhánh mặc định sau đó sẽ tự đăng bản mới.
 3. Mở link trong **Settings → Pages** sau khi workflow hoàn tất. [Tài liệu GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
-Để tạo bản tĩnh trên máy, chạy `node --disable-warning=ExperimentalWarning build.mjs` với Node.js 22.15 trở lên. Bản build gồm `dist/index.html`, `dist/styles.css` và `dist/app.js`.
+Để tạo bản tĩnh trên máy, chạy `node --disable-warning=ExperimentalWarning build.mjs` với Node.js 22.15 trở lên. Bản build trong `dist/` gồm HTML, CSS, JavaScript và font Quicksand đi kèm giấy phép OFL. [Giấy phép Quicksand](public/quicksand-OFL.txt)
 
 ## Tạo bài luyện
 
@@ -35,7 +35,7 @@ Máy tính cần tiếp tục chạy trong lúc dùng điện thoại. Nếu m�
 ## Điều khiển bài luyện
 
 - Bấm nút phát cạnh câu để nghe câu đó một lần. Bấm nút phát ở thanh dưới để nghe liên tiếp từ câu đang chọn.
-- Từ đang đọc và gạch chân dùng cùng màu cam đào. Gạch chân mở rộng từ đầu đến cuối từ rồi thu lại về cuối từ. Với giọng thiếu mốc từng từ, app ước tính vị trí theo tốc độ đọc.
+- Từ đang đọc chuyển sang màu cam đào. Vạch chân dài dần từ đầu đến cuối từ và bắt đầu lại ở từ tiếp theo. Với giọng thiếu mốc từng từ, app ước tính vị trí theo tốc độ đọc.
 - Kéo chuột để bôi đen và sao chép chữ. Trên điện thoại, nhấn giữ vào chữ để chọn.
 - Bật nút lặp rồi phát từ thanh dưới để nghe lặp câu hiện tại. Dùng hai nút kế bên nút phát để chọn câu trước hoặc sau.
 - Chọn tốc độ ở thanh điều khiển và chọn giọng trong menu **Voice**. Chế độ **Automatic** ưu tiên giọng ngoại tuyến. Số giọng hiển thị tùy thuộc vào trình duyệt và các giọng tiếng Anh đã cài trên thiết bị. [Giọng cục bộ và trực tuyến](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisVoice/localService)
