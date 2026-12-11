@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101715">
+    <meta name="description" content="Listen and repeat any English passage, one sentence at a time.">
+    <title>Shadow English — Shadowing practice</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Shadow <strong>English</strong></span>
+        </div>
+        <button id="theme-toggle" class="secondary-button theme-toggle" type="button">Light mode</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="page-intro">
+        <h1>Shadowing practice</h1>
+        <p>Paste a passage in English, then listen and repeat each sentence.</p>
+      </div>
+      <div class="workspace">
+        <details class="panel editor" id="editor" open>
+          <summary class="panel-heading editor-heading">
+            <span class="panel-title" role="heading" aria-level="2">English text</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <form class="editor-form" id="editor-form">
+            <label class="sr-only" for="source">English text</label>
+            <textarea id="source" lang="en" placeholder="Paste your English text here…" maxlength="12000" spellcheck="false"></textarea>
+            <div class="input-meta">
+              <span id="character-count">0 characters</span>
+              <button class="text-button" type="button" id="clear-source">Clear text</button>
+            </div>
+            <label class="speaker-option">
+              <input type="checkbox" id="show-speakers">
+              <span>Show speaker names (e.g. Nina:)</span>
+            </label>
+            <button class="primary-button create-button" type="submit">Create lesson</button>
+            <button class="secondary-button" id="load-sample" type="button">Use sample</button>
+            <p class="feedback" id="editor-feedback" role="status" hidden></p>
+          </form>
+        </details>
+
+        <section class="panel reader" aria-labelledby="reader-title">
+          <div class="panel-heading reader-heading">
+            <div>
+              <h2 id="reader-title">Practice</h2>
+              <p id="lesson-size"></p>
+            </div>
+            <div class="voice-control">
+              <div class="voice-heading">
+                <label for="voice">Voice</label>
+                <span id="voice-source">System default</span>
+              </div>
+              <div class="select-control">
+                <select id="voice" aria-describedby="voice-source">
+                  <option value="">Automatic</option>
+                </select>
+                <span class="chevron" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <div class="transcript" id="transcript">
+            <div class="transcript-content" id="transcript-content">
+              <ol class="sentences" id="sentences" aria-label="English sentences"></ol>
+              <span class="reading-underline" id="reading-underline" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="player">
+            <div class="player-status">
+              <span id="position" aria-live="polite"></span>
+              <progress id="progress" aria-label="Lesson progress"></progress>
+            </div>
+            <div class="player-controls">
+              <div class="transport" role="group" aria-label="Playback controls">
+                <button id="previous" type="button" class="icon-button previous" aria-label="Previous sentence" title="Previous sentence">
+                  <span class="skip-mark" aria-hidden="true"></span>
+                </button>
+                <button id="play" type="button" class="primary-button play-button" aria-label="Play from current sentence" title="Play from current sentence">
+                  <span class="play-mark" aria-hidden="true"></span>
+                </button>
+                <button id="next" type="button" class="icon-button" aria-label="Next sentence" title="Next sentence">
+                  <span class="skip-mark" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="play-options">
+                <label class="select-control speed-control">
+                  <span class="sr-only">Playback speed</span>
+                  <select id="speed">
+                    <option value="0.5">0.5×</option>
+                    <option value="0.6">0.6×</option>
+                    <option value="0.8">0.8×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.2">1.2×</option>
+                  </select>
+                  <span class="chevron" aria-hidden="true"></span>
+                </label>
+                <button type="button" class="icon-button repeat-button" id="repeat" aria-pressed="false" aria-label="Repeat current sentence" title="Repeat current sentence">
+                  <span class="repeat-mark" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+            <p class="feedback" id="play-feedback" role="status" hidden></p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+  </body>
+</html>

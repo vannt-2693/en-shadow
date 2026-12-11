@@ -1,0 +1,10 @@
+{
+  "name": "en-shadow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.15.0" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.mjs"
+  }
+}
