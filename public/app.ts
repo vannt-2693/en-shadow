@@ -437,7 +437,7 @@ function speakCurrent() {
         selectSentence(activeIndex + 1);
       }
       speakCurrent();
-    }, 320);
+    }, 750);
   };
   nextUtterance.onerror = () => {
     if (utterance !== nextUtterance) return;
