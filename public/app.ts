@@ -328,7 +328,9 @@ function positionUnderline(word?: ActiveWord, elapsed = 0) {
 
 function showSpokenWord(word?: ActiveWord) {
   if (word?.element === highlightedWord?.element) return;
+  highlightedWord?.element.classList.remove("spoken-word");
   highlightedWord = word;
+  highlightedWord?.element.classList.add("spoken-word");
   positionUnderline(word);
 }
 

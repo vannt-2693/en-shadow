@@ -35,7 +35,7 @@ Máy tính cần tiếp tục chạy trong lúc dùng điện thoại. Nếu m�
 ## Điều khiển bài luyện
 
 - Bấm nút phát cạnh câu để nghe câu đó một lần. Bấm nút phát ở thanh dưới để nghe liên tiếp từ câu đang chọn.
-- Gạch chân đỏ mở rộng từ đầu đến cuối từ đang đọc rồi thu lại về cuối từ. Với giọng thiếu mốc từng từ, app ước tính vị trí theo tốc độ đọc.
+- Từ đang đọc và gạch chân dùng cùng màu cam đào. Gạch chân mở rộng từ đầu đến cuối từ rồi thu lại về cuối từ. Với giọng thiếu mốc từng từ, app ước tính vị trí theo tốc độ đọc.
 - Kéo chuột để bôi đen và sao chép chữ. Trên điện thoại, nhấn giữ vào chữ để chọn.
 - Bật nút lặp rồi phát từ thanh dưới để nghe lặp câu hiện tại. Dùng hai nút kế bên nút phát để chọn câu trước hoặc sau.
 - Chọn tốc độ ở thanh điều khiển và chọn giọng trong menu **Voice**. Chế độ **Automatic** ưu tiên giọng ngoại tuyến. Số giọng hiển thị tùy thuộc vào trình duyệt và các giọng tiếng Anh đã cài trên thiết bị. [Giọng cục bộ và trực tuyến](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisVoice/localService)
