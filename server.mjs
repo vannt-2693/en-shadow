@@ -1,8 +1,7 @@
-import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { stripTypeScriptTypes } from "node:module";
 import { loadEnvFile } from "node:process";
 import { fileURLToPath } from "node:url";
+import { buildSiteFiles } from "./site-files.mjs";
 
 try {
   loadEnvFile(fileURLToPath(new URL(".env", import.meta.url)));
@@ -13,16 +12,11 @@ try {
 const port = Number(process.env.PORT ?? 3000);
 const host = process.argv.includes("--lan") ? "0.0.0.0" : "127.0.0.1";
 
-const [page, css, client] = await Promise.all([
-  readFile(new URL("public/index.html", import.meta.url)),
-  readFile(new URL("public/styles.css", import.meta.url)),
-  readFile(new URL("public/app.ts", import.meta.url), "utf8"),
-]);
-
+const files = await buildSiteFiles();
 const assets = new Map([
-  ["/", ["text/html; charset=utf-8", page]],
-  ["/styles.css", ["text/css; charset=utf-8", css]],
-  ["/app.js", ["text/javascript; charset=utf-8", stripTypeScriptTypes(client)]],
+  ["/", ["text/html; charset=utf-8", files["index.html"]]],
+  ["/styles.css", ["text/css; charset=utf-8", files["styles.css"]]],
+  ["/app.js", ["text/javascript; charset=utf-8", files["app.js"]]],
 ]);
 
 const server = createServer((request, response) => {

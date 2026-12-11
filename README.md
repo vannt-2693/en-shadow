@@ -10,6 +10,14 @@ Website luyện shadowing bằng TypeScript, HTML và CSS. Giao diện tự tác
 
 Nếu cổng 3000 đang dùng, hãy đặt biến `PORT` trong tệp `.env` hoặc biến môi trường trước khi chạy, ví dụ `PORT=3001`.
 
+## Đăng lên GitHub Pages
+
+1. Đưa mã nguồn lên repo GitHub. Trong **Settings → Pages**, chọn **GitHub Actions** ở mục **Source**.
+2. Mở **Actions → Deploy to GitHub Pages → Run workflow**, chọn nhánh mặc định rồi chạy. Các lần đẩy mã lên nhánh mặc định sau đó sẽ tự đăng bản mới.
+3. Mở link trong **Settings → Pages** sau khi workflow hoàn tất. [Tài liệu GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+
+Để tạo bản tĩnh trên máy, chạy `node --disable-warning=ExperimentalWarning build.mjs` với Node.js 22.15 trở lên. Bản build gồm `dist/index.html`, `dist/styles.css` và `dist/app.js`.
+
 ## Tạo bài luyện
 
 1. Dán văn bản, bài độc thoại hoặc hội thoại vào ô **English text**.

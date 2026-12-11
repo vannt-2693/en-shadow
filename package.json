@@ -5,6 +5,7 @@
   "type": "module",
   "engines": { "node": ">=22.15.0" },
   "scripts": {
+    "build": "node --disable-warning=ExperimentalWarning build.mjs",
     "start": "node --disable-warning=ExperimentalWarning server.mjs"
   }
 }
